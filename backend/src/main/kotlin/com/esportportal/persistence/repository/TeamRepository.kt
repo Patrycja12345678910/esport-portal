@@ -4,6 +4,8 @@ import com.esportportal.persistence.entity.TeamEntity
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
+import org.springframework.data.domain.Pageable
+import org.springframework.data.domain.Page
 
 interface TeamRepository : JpaRepository<TeamEntity, Long>
 {
@@ -22,4 +24,17 @@ interface TeamRepository : JpaRepository<TeamEntity, Long>
         nativeQuery = true
     )
     fun findByGameSlug(@Param("gameSlug") gameSlug: String): List<TeamEntity>
+
+    fun findAllByNameContainingIgnoreCase(name: String, pageable: Pageable): Page<TeamEntity>
+
+    fun findAllByIdIn(ids: Collection<Long>, pageable: Pageable): Page<TeamEntity>
+
+    fun findAllByIdInAndNameContainingIgnoreCase(ids: Collection<Long>, name: String, pageable: Pageable): Page<TeamEntity>
+
+
+
+
+
+
+
 }

@@ -44,5 +44,7 @@ interface MatchRepository : JpaRepository<MatchEntity, Long>
 
     fun findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndTournamentIdAndScheduledAtGreaterThanEqualAndScheduledAtLessThan(game: String, status: String, tournamentId: Long, start: LocalDateTime,end: LocalDateTime,pageable: Pageable): Page<MatchEntity>
 
+    fun findByDeletedAtIsNullAndTournamentGameSlugAndStatus(game: String, status: String): List<MatchEntity>
+
 }
 
