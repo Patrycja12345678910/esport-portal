@@ -13,6 +13,7 @@ rozgrywek esportowych dla gier Counter-Strike 2 oraz League of Legends.
 - [Aktualny stan projektu](#aktualny-stan-projektu)
     - [Etap 1 - analiza i przygotowanie projektu](#etap-1---analiza-i-przygotowanie-projektu)
     - [Etap 2 - integracja i synchronizacja danych](#etap-2---integracja-i-synchronizacja-danych)
+    - [Etap 3 - REST API, model domenowy i testy](#etap-3---rest-api-model-domenowy-i-testy)
 - [Dalsze prace](#dalsze-prace)
 
 
@@ -179,5 +180,47 @@ Póki co import początkowy meczów wykorzystuje ograniczoną liczbę stron API
 i nie obejmuje pełnej historii rozgrywek.
 
 
-## Kolejny etap
+### Etap 3 - REST API, model domenowy i testy
+
+W ramach trzeciego etapu wykonano:
+
+#### Implementacja REST API
+
+- przygotowanie endpointów umożliwiających pobieranie danych
+  o meczach, turniejach, drużynach i zawodnikach,
+- przygotowanie podstawowego rankingu drużyn na podstawie wyników meczów,
+- przygotowanie porównywarki drużyn uwzględniającej statystyki
+  oraz wyniki bezpośrednich spotkań (head-to-head),
+- utworzenie klas DTO służących do zwracania danych przez API,
+- rozbudowę warstwy repozytoriów, serwisów i kontrolerów,
+- dodanie paginacji, sortowania i filtrowania danych,
+- dodanie możliwości pobierania szczegółowych informacji na podstawie ID,
+- uwzględnienie logicznego usuwania meczów,
+- wprowadzenie wersjonowania API (`/api/v1`).
+
+#### Walidacja i dokumentacja API
+
+- dodanie walidacji parametrów przekazywanych do API,
+- obsługę nieprawidłowych parametrów i brakujących zasobów,
+- przygotowanie globalnej obsługi wyjątków za pomocą `@RestControllerAdvice`,
+- ujednolicenie formatu odpowiedzi błędów zgodnie z RFC 7807,
+- przygotowanie dokumentacji API z wykorzystaniem OpenAPI i Swagger UI.
+
+#### Testy
+
+- przygotowanie testów jednostkowych serwisów z wykorzystaniem
+  JUnit 5 i Mockito,
+- przetestowanie obliczania podstawowego rankingu i porównywania drużyn,
+- przygotowanie testów endpointów REST API z wykorzystaniem MockMvc,
+- sprawdzenie poprawności odpowiedzi, paginacji, filtrowania
+  oraz obsługi błędów,
+- konfigurację Testcontainers z bazą PostgreSQL 16,
+- przygotowanie testów integracyjnych repozytoriów,
+- przygotowanie testów procesu importowania danych z PandaScore,
+- sprawdzenie poprawności importu, deduplikacji, aktualizacji
+  oraz logicznego usuwania meczów,
+- dostosowanie wcześniejszych testów do środowiska testowego.
+
+Uruchomiono wszystkie 62 testy backendu.
+Wszystkie testy zakończyły się poprawnie.
 
