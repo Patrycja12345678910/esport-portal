@@ -7,6 +7,7 @@ import jakarta.persistence.*
 @Table(name="matches")
 
 class MatchEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null

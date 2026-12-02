@@ -45,7 +45,7 @@ class PandaScoreClientTest {
             adresSerwera
         )
         try {
-            val mecze = klient.pobierzNadchodzaceMeczeCS2()
+            val mecze = klient.pobierzNadchodzaceMecze("cs2", 1)
 
             assertTrue(mecze.isEmpty())
             assertEquals(2, liczbaZapytan.get())
@@ -80,7 +80,7 @@ class PandaScoreClientTest {
             )
 
             assertThrows(HttpClientErrorException.TooManyRequests::class.java) {
-                klient.pobierzNadchodzaceMeczeCS2()
+                klient.pobierzNadchodzaceMecze("cs2", 1)
             }
 
             assertEquals(2, liczbaZapytan.get())

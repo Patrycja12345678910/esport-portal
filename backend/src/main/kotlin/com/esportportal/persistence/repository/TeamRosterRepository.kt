@@ -12,4 +12,8 @@ interface TeamRosterRepository: JpaRepository<TeamRosterEntity, Long> {
     fun findByPlayer_IdAndLeftAtIsNull(
         playerId: Long
     ): List<TeamRosterEntity>
+
+    fun findByTeam_IdAndLeftAtIsNull(
+        teamId: Long
+    ): List<TeamRosterEntity>
 }

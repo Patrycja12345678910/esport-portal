@@ -36,11 +36,15 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+	testImplementation("org.springframework.boot:spring-boot-testcontainers")
+	testImplementation("org.testcontainers:testcontainers-postgresql")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("io.github.resilience4j:resilience4j-spring-boot4:2.4.0")
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3")
+
 
 }
 
