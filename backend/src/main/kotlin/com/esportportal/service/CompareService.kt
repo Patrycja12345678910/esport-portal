@@ -1,15 +1,19 @@
 package com.esportportal.service
 
+import com.esportportal.analytics.TeamFormService
 import com.esportportal.dto.CompareResponseDto
+import com.esportportal.dto.HeadToHeadMatchDto
 import com.esportportal.exception.InvalidParameterException
 import com.esportportal.exception.ResourceNotFoundException
 import com.esportportal.persistence.repository.MatchRepository
 import org.springframework.stereotype.Service
 
+
 @Service
 class CompareService(
     private val rankingService: RankingService,
-    private val matchRepository: MatchRepository
+    private val matchRepository: MatchRepository,
+    private val teamFormService: TeamFormService
 ) {
     fun compareTeam(game: String, team1Id: Long, team2Id: Long): CompareResponseDto {
 
@@ -44,11 +48,14 @@ class CompareService(
         }
 
         val matches = matchRepository
-            .findByDeletedAtIsNullAndTournamentGameSlugAndStatus(game, "finished")
+            .findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc(game, "finished")
+            .reversed()
 
         var headToHeadMatches = 0
         var team1Wins = 0
         var team2Wins = 0
+        var draws = 0
+        val headToHeadHistory = mutableListOf<HeadToHeadMatchDto>()
 
         for (match in matches) {
             val homeId = match.homeTeam?.id
@@ -67,6 +74,16 @@ class CompareService(
             ) {
 
                 headToHeadMatches++
+                headToHeadHistory.add(
+                    HeadToHeadMatchDto(
+                        requireNotNull(match.id),
+                        requireNotNull(match.scheduledAt),
+                        requireNotNull(match.homeTeam?.name),
+                        requireNotNull(match.awayTeam?.name),
+                        homeScore,
+                        awayScore,
+                    )
+                )
 
                 if (homeScore > awayScore) {
                     if (homeId == team1Id) {
@@ -80,15 +97,40 @@ class CompareService(
                     } else {
                         team2Wins++
                     }
+                } else  {
+                    draws++
                 }
             }
         }
+        val team1HeadToHeadWinRate = if (headToHeadMatches == 0) {
+            0f
+        } else {
+            team1Wins.toFloat() / headToHeadMatches * 100f
+        }
+
+        val team2HeadToHeadWinRate = if (headToHeadMatches == 0) {
+            0f
+        } else {
+            team2Wins.toFloat() / headToHeadMatches * 100f
+        }
+
+        val team1Form = teamFormService.getTeamForm(game, team1Id, 5)
+        val team2Form = teamFormService.getTeamForm(game, team2Id, 5)
+
+
+
         return CompareResponseDto(
             team1 = team1,
             team2 = team2,
             headToHeadMatches = headToHeadMatches,
             team1Wins = team1Wins,
             team2Wins = team2Wins,
+            headToHeadHistory = headToHeadHistory,
+            draws = draws,
+            team1HeadToHeadWinRate = team1HeadToHeadWinRate,
+            team2HeadToHeadWinRate = team2HeadToHeadWinRate,
+            team1Form = team1Form,
+            team2Form = team2Form,
         )
     }
 }

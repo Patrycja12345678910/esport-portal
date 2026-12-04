@@ -18,7 +18,7 @@ class TestSecurityConfig {
                 auth
                     .requestMatchers("/api/test/pandascore/**").permitAll()
                     .requestMatchers("/api/test/pandascore").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/v1/matches","/api/v1/matches/*","/api/v1/teams","/api/v1/teams/*", "/api/v1/tournaments", "/api/v1/tournaments/*", "/api/v1/players", "/api/v1/players/*", "/api/v1/rankings", "/api/v1/compare","/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/v1/matches","/api/v1/matches/*","/api/v1/teams","/api/v1/teams/*", "/api/v1/tournaments", "/api/v1/tournaments/*", "/api/v1/players", "/api/v1/players/*", "/api/v1/rankings", "/api/v1/rankings/history","/api/v1/compare","/api/v1/teams/*/form","/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
                     .anyRequest().authenticated()
             }
             .csrf { csrf ->

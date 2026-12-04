@@ -126,5 +126,10 @@ class PandaScoreTestController(
         return "Synchronizacja zawodników $gameSlug zakończona"
     }
 
+    @PostMapping("/api/test/pandascore/tiers/sync")
+    fun testTournamentTierSync() {
+        pandaScoreSyncService.syncMissingTournamentTiers()
+    }
+
 }
 

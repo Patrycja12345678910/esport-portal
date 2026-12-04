@@ -37,7 +37,8 @@ class RankingControllerTest {
             matchesPlayed = 4,
             wins = 3,
             losses = 1,
-            winRate = 75f
+            winRate = 75f,
+            rating = 1530.0
         )
 
         val team2 = RankingResponseDto(
@@ -47,7 +48,8 @@ class RankingControllerTest {
             matchesPlayed = 4,
             wins = 1,
             losses = 3,
-            winRate = 25f
+            winRate = 25f,
+            rating = 1470.0
         )
 
         `when`(rankingService.getRankings("cs2"))

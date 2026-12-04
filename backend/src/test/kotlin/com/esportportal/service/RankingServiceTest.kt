@@ -1,5 +1,6 @@
 package com.esportportal.service
 
+import com.esportportal.analytics.EloRankingService
 import com.esportportal.exception.InvalidParameterException
 import com.esportportal.persistence.entity.TeamEntity
 import com.esportportal.persistence.repository.MatchRepository
@@ -11,10 +12,12 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import com.esportportal.persistence.entity.MatchEntity
 import org.junit.jupiter.api.Assertions.assertEquals
 
+
 class RankingServiceTest {
 
     private val matchRepository = mock(MatchRepository::class.java)
-    private val rankingService = RankingService(matchRepository)
+    private val eloRankingService = EloRankingService()
+    private val rankingService = RankingService(matchRepository, eloRankingService)
 
     @Test
     fun shouldThrowEsceptionForBadGame() {
@@ -25,7 +28,7 @@ class RankingServiceTest {
 
     @Test
     fun shouldReturnEmptyRankingWhenNoMatches() {
-        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus("cs2","finished"))
+        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc("cs2","finished"))
             .thenReturn(emptyList())
 
         val result = rankingService.getRankings("cs2")
@@ -45,7 +48,7 @@ class RankingServiceTest {
             match.homeScore = 2
             match.awayScore = 0
             match.status = "finished"
-        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus("cs2","finished"))
+        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc("cs2","finished"))
             .thenReturn(listOf(match))
 
             val result = rankingService.getRankings("cs2")
@@ -60,6 +63,7 @@ class RankingServiceTest {
         assertEquals(1, result[0].wins)
         assertEquals(0, result[0].losses)
         assertEquals(100f, result[0].winRate)
+        assertEquals(1516.0, result[0].rating, 0.01)
 
         //statystyki G2
         assertEquals(2L, result[1].teamId)
@@ -69,6 +73,7 @@ class RankingServiceTest {
         assertEquals(0, result[1].wins)
         assertEquals(1, result[1].losses)
         assertEquals(0f, result[1].winRate)
+        assertEquals(1484.0, result[1].rating, 0.01)
 
     }
 
@@ -101,7 +106,7 @@ class RankingServiceTest {
         match3.awayScore = 2
         match3.status = "finished"
 
-        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus("cs2","finished"))
+        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc("cs2","finished"))
             .thenReturn(listOf(match1, match2, match3))
 
         val result = rankingService.getRankings("cs2")
@@ -141,7 +146,7 @@ class RankingServiceTest {
         match.awayScore = 0
         match.status = "finished"
 
-        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus("cs2","finished"))
+        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc("cs2","finished"))
             .thenReturn(listOf(match))
 
         val result = rankingService.getRankings("cs2")
@@ -162,7 +167,7 @@ class RankingServiceTest {
         match.awayScore = 1
         match.status = "finished"
 
-        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus("cs2","finished"))
+        `when`(matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc("cs2","finished"))
             .thenReturn(listOf(match))
 
         val result = rankingService.getRankings("cs2")

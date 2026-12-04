@@ -8,4 +8,5 @@ data class RankingResponseDto(
     val wins: Int,
     val losses: Int,
     val winRate: Float,
+    val rating: Double
 )

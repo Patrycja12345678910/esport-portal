@@ -1,5 +1,7 @@
 package com.esportportal.service
 
+import com.esportportal.analytics.EloRankingService
+import com.esportportal.dto.RankingHistoryResponseDto
 import com.esportportal.dto.RankingResponseDto
 import com.esportportal.exception.InvalidParameterException
 import com.esportportal.persistence.repository.MatchRepository
@@ -7,13 +9,15 @@ import org.springframework.stereotype.Service
 
 @Service
 class RankingService(
-    private val matchRepository: MatchRepository
+    private val matchRepository: MatchRepository,
+    private val eloRankingService: EloRankingService
 ) {
     fun getRankings(game: String): List<RankingResponseDto> {
         if (game !in listOf("cs2","lol")) {
             throw InvalidParameterException("Nieobsługiwana gra: $game")
         }
-        val matches = matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatus(game, "finished")
+        val matches = matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc(game, "finished")
+        val ratings = eloRankingService.calculateRanking(matches)
 
         val wins = mutableMapOf<Long, Int>()
         val losses = mutableMapOf<Long, Int>()
@@ -70,18 +74,27 @@ class RankingService(
                     matchesPlayed = matchesPlayed,
                     wins = teamWins,
                     losses = teamLoss,
-                    winRate = winRate
+                    winRate = winRate,
+                    rating = ratings[teamId] ?: 1500.0
                 )
             )
         }
 
-        val sortedRankings = rankings.sortedByDescending { ranking ->
-            ranking.winRate
-        }
+        val sortedRankings = rankings.sortedWith(compareByDescending<RankingResponseDto> { it.rating }
+            .thenBy {it.teamId})
 
         return sortedRankings.mapIndexed { index, ranking ->
             ranking.copy(position = index + 1)
         }
+    }
+
+    fun getRankingHistory(game: String, teamId: Long): List<RankingHistoryResponseDto> {
+        if (game !in listOf("cs2","lol")) {
+            throw InvalidParameterException("Nieobsługiwana gra: $game")
+        }
+        val endMatches = matchRepository.findByDeletedAtIsNullAndTournamentGameSlugAndStatusAndScheduledAtIsNotNullOrderByScheduledAtAscIdAsc(game, "finished")
+
+        return eloRankingService.calculateRankingHistory(endMatches, teamId)
     }
 
 

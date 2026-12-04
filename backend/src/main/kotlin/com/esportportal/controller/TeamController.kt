@@ -1,5 +1,7 @@
 package com.esportportal.controller
 
+import com.esportportal.analytics.TeamFormService
+import com.esportportal.dto.TeamFormResponseDto
 import com.esportportal.dto.TeamResponseDto
 import com.esportportal.service.TeamService
 import org.springframework.data.domain.Page
@@ -19,7 +21,8 @@ import io.swagger.v3.oas.annotations.Operation
 @RestController
 @RequestMapping("/api/v1/teams")
 class TeamController(
-    private val teamService: TeamService
+    private val teamService: TeamService,
+    private val teamFormService: TeamFormService
 ) {
     @Operation(summary = "Pobieranie listy drużyn", description = "Zwraca listę drużyn z możliwością filtrowania, sortowania i paginacji")
     @GetMapping
@@ -36,5 +39,15 @@ class TeamController(
     @GetMapping("/{id}")
     fun getTeamById(@PathVariable id: Long): TeamResponseDto {
         return teamService.getTeamById(id)
+    }
+
+    @Operation(
+        summary = "Pobieranie formy drużyny", description = "Zwraca statystyki ostatnich N meczów oraz aktualną serię zwycięstw lub porażek")
+    @GetMapping("/{id}/form")
+    fun getTeamForm(
+        @PathVariable id: Long,
+        @RequestParam game: String,
+        @RequestParam(defaultValue = "5") limit: Int): TeamFormResponseDto {
+        return teamFormService.getTeamForm(game,id,limit)
     }
 }

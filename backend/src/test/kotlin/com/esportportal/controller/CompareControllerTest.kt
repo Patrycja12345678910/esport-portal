@@ -19,6 +19,9 @@ import org.mockito.Mockito.verify
 import com.esportportal.service.CompareService
 import com.esportportal.config.TestSecurityConfig
 import com.esportportal.exception.InvalidParameterException
+import com.esportportal.dto.HeadToHeadMatchDto
+import com.esportportal.dto.TeamFormResponseDto
+import java.time.LocalDateTime
 
 @WebMvcTest(CompareController::class)
 @ActiveProfiles("test")
@@ -40,7 +43,8 @@ class CompareControllerTest {
             matchesPlayed = 4,
             wins = 3,
             losses = 1,
-            winRate = 75f
+            winRate = 75f,
+            rating = 1530.0,
         )
 
         val team2 = RankingResponseDto(
@@ -50,7 +54,8 @@ class CompareControllerTest {
             matchesPlayed = 4,
             wins = 1,
             losses = 3,
-            winRate = 25f
+            winRate = 25f,
+            rating = 1470.0,
         )
 
         val comparison = CompareResponseDto(
@@ -58,7 +63,48 @@ class CompareControllerTest {
             team2 = team2,
             headToHeadMatches = 2,
             team1Wins = 1,
-            team2Wins = 1
+            team2Wins = 1,
+            draws = 0,
+            team1HeadToHeadWinRate = 50f,
+            team2HeadToHeadWinRate = 50f,
+            headToHeadHistory = listOf(
+                HeadToHeadMatchDto(
+                    2L,
+                    LocalDateTime.of(2026, 11, 12, 18, 0),
+                    "G2",
+                    "NAVI",
+                    2,
+                    1
+                ),
+                HeadToHeadMatchDto(
+                    1L,
+                    LocalDateTime.of(2026, 11, 10, 18, 0),
+                    "NAVI",
+                    "G2",
+                    2,
+                    0
+                )
+            ),
+            team1Form = TeamFormResponseDto(
+                teamId = 1L,
+                matchesPlayed = 4,
+                wins = 3,
+                losses = 1,
+                winRate = 75f,
+                recentResults = listOf("W", "W", "L", "W"),
+                streakType = "WIN",
+                streakLength = 2
+            ),
+            team2Form = TeamFormResponseDto(
+                teamId = 2L,
+                matchesPlayed = 4,
+                wins = 1,
+                losses = 3,
+                winRate = 25f,
+                recentResults = listOf("W", "L", "L", "L"),
+                streakType = "WIN",
+                streakLength = 1
+            )
         )
 
         `when`(compareService.compareTeam("cs2", 1L, 2L))

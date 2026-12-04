@@ -18,6 +18,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.mockito.Mockito.verify
+import com.esportportal.analytics.TeamFormService
 
 @WebMvcTest(TeamController::class)
 @ActiveProfiles("test")
@@ -29,6 +30,9 @@ class TeamControllerTest {
 
     @MockitoBean
     lateinit var teamService: TeamService
+
+    @MockitoBean
+    lateinit var teamFormService: TeamFormService
 
 
     @Test
