@@ -1,5 +1,7 @@
 package com.esportportal.controller
 
+import com.esportportal.analytics.EloEvaluationService
+import com.esportportal.dto.EloEvaluationResponseDto
 import com.esportportal.dto.RankingHistoryResponseDto
 import com.esportportal.dto.RankingResponseDto
 import com.esportportal.service.RankingService
@@ -14,7 +16,8 @@ import io.swagger.v3.oas.annotations.Operation
 @RestController
 @RequestMapping("/api/v1/rankings")
 class RankingController(
-    private val rankingService: RankingService
+    private val rankingService: RankingService,
+    private val eloEvaluationService: EloEvaluationService
 ) {
     @Operation(summary = "Pobieranie rankingu drużyn", description = "Zwraca ranking drużyn dla wybranej gry na podstawie procentu wygranych meczów")
     @GetMapping
@@ -32,6 +35,17 @@ class RankingController(
     ): List<RankingHistoryResponseDto> {
         return rankingService.getRankingHistory(game, teamId)
     }
+
+    @Operation(
+        summary = "Ewaluacja algorytmu Elo", description = "Ocena skuteczności przewidywania wyników meczów na podstawie rankingu Elo z wykorzystaniem metryk Accuracy i Brier Score"
+    )
+    @GetMapping("/evaluation")
+    fun getEloEvaluation(
+        @RequestParam game: String
+    ): EloEvaluationResponseDto {
+        return eloEvaluationService.evaluate(game)
+    }
+
 
 
 
