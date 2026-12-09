@@ -13,6 +13,8 @@ import org.springframework.web.client.HttpClientErrorException
 import com.esportportal.integration.pandascore.dto.PandaScoreIncidentDto
 import com.esportportal.integration.pandascore.dto.PandaScoreDeletionDto
 import com.esportportal.integration.pandascore.dto.PandaScorePlayerDto
+import com.esportportal.integration.pandascore.dto.PandaScoreTeamDto
+import com.esportportal.integration.pandascore.dto.PandaScoreTournamentDto
 import java.time.Instant
 import kotlin.contracts.Returns
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker
@@ -282,6 +284,15 @@ class PandaScoreClient(
             .retrieve()
             .body(Array<PandaScorePlayerDto>::class.java)
         ?.toList() ?: emptyList()
+
+    }
+
+    @CircuitBreaker(name = "pandascore")
+    fun pobierzTurniejPoId(id: Long): PandaScoreTournamentDto? {
+        return restClient.get()
+            .uri("/tournaments/{id}", id)
+            .retrieve()
+            .body(PandaScoreTournamentDto::class.java)
 
     }
 }

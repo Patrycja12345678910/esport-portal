@@ -143,13 +143,14 @@ class PandaScoreSyncService(
         return tournamentRepository.save(tournament)
     }
 
-    fun saveStage(externalId: String, name: String, tournament: TournamentEntity): TournamentStageEntity {
+    fun saveStage(externalId: String, name: String, tournament: TournamentEntity, tier: String?): TournamentStageEntity {
         val tournamentStage = tournamentStageRepository.findByExternalId(externalId)
             ?: TournamentStageEntity()
 
         tournamentStage.externalId = externalId
         tournamentStage.name = name
         tournamentStage.tournament = tournament
+        tournamentStage.tier = tier
 
         return tournamentStageRepository.save(tournamentStage)
     }
@@ -259,7 +260,8 @@ class PandaScoreSyncService(
         val savedStage = saveStage(
             stageId.toString(),
             stageName,
-            tournament
+            tournament,
+            stage.tier
         )
 
         val savedFirstTeam = firstTeam?.let { team ->
@@ -602,6 +604,27 @@ class PandaScoreSyncService(
         }
 
     }
+
+    fun syncMissingTournamentTiers() {
+        val stages = tournamentStageRepository.findAllByTierIsNull()
+
+        stages.forEach { stage ->
+            val externalId = stage.externalId
+            val number = externalId?.toLongOrNull()
+
+            if (number != null) {
+                val tournament = pandaScoreClient.pobierzTurniejPoId(number)
+                stage.tier = tournament?.tier
+
+                tournamentStageRepository.save(stage)
+            }
+        }
+
+
+
+    }
+
+
 
 
 }

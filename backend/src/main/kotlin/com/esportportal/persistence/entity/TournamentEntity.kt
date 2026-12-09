@@ -31,4 +31,5 @@ class TournamentEntity {
     @Column(name = "external_id", length = 100)
     var externalId:String?= null
 
+
 }

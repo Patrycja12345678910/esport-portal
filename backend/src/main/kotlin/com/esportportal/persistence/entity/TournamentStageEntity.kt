@@ -22,4 +22,7 @@ class TournamentStageEntity {
 
     @Column(name = "external_id", length = 100, unique = true)
     var externalId: String? = null
+
+    @Column(name = "tier", length = 50)
+    var tier:String?= null
 }
