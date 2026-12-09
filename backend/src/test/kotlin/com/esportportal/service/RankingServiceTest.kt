@@ -42,7 +42,7 @@ class RankingServiceTest {
         val awayTeam = TeamEntity(id = 2L, name = "G2")
 
         val match = MatchEntity()
-             match.id = 1L
+            match.id = 1L
             match.homeTeam = homeTeam
             match.awayTeam = awayTeam
             match.homeScore = 2

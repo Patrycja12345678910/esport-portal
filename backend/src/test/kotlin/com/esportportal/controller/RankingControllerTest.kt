@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.mockito.Mockito.verify
+import com.esportportal.analytics.EloEvaluationService
 
 @WebMvcTest(RankingController::class)
 @ActiveProfiles("test")
@@ -26,7 +27,10 @@ class RankingControllerTest {
     lateinit var mockMvc: MockMvc
 
     @MockitoBean
-    lateinit var rankingService: RankingService
+    private lateinit var rankingService: RankingService
+
+    @MockitoBean
+    private lateinit var eloEvaluationService: EloEvaluationService
 
     @Test
     fun shouldReturnRankings() {
@@ -72,6 +76,8 @@ class RankingControllerTest {
             .andExpect(jsonPath("$[0].winRate").value(75.0))
             .andExpect(jsonPath("$[1].winRate").value(25.0))
             .andExpect(jsonPath("$.length()").value(2))
+            .andExpect(jsonPath("$[0].rating").value(1530.0))
+            .andExpect(jsonPath("$[1].rating").value(1470.0))
 
         verify(rankingService).getRankings("cs2")
 
