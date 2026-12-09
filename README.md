@@ -14,6 +14,7 @@ rozgrywek esportowych dla gier Counter-Strike 2 oraz League of Legends.
     - [Etap 1 - analiza i przygotowanie projektu](#etap-1---analiza-i-przygotowanie-projektu)
     - [Etap 2 - integracja i synchronizacja danych](#etap-2---integracja-i-synchronizacja-danych)
     - [Etap 3 - REST API, model domenowy i testy](#etap-3---rest-api-model-domenowy-i-testy)
+    - [Etap 4 - moduł analityczny](#etap-4---moduł-analityczny)
 - [Dalsze prace](#dalsze-prace)
 
 
@@ -219,8 +220,111 @@ W ramach trzeciego etapu wykonano:
 - przygotowanie testów procesu importowania danych z PandaScore,
 - sprawdzenie poprawności importu, deduplikacji, aktualizacji
   oraz logicznego usuwania meczów,
-- dostosowanie wcześniejszych testów do środowiska testowego.
 
-Uruchomiono wszystkie 62 testy backendu.
-Wszystkie testy zakończyły się poprawnie.
+Uruchomiono wszystkie testy backendu i wszystkie zakończyły się poprawnie.
+
+### Etap 4 - moduł analityczny
+
+W ramach czwartego etapu wykonano:
+
+#### Ranking Elo
+
+- implementację własnego rankingu drużyn na podstawie algorytmu Elo,
+- przyjęcie początkowej wartości 1500 punktów Elo dla każdej drużyny,
+- obliczanie prawdopodobieństwa zwycięstwa na podstawie punktów Elo,
+- aktualizowanie punktów drużyn po każdym zakończonym meczu,
+- uwzględnienie rangi turnieju przy obliczaniu współczynnika K,
+- rozszerzenie modelu bazy danych o informacje dotyczące rangi
+  etapu turnieju,
+- rozszerzenie synchronizacji PandaScore o pobieranie rangi turniejów,
+- obliczanie rankingu na podstawie meczów w kolejności chronologicznej,
+- przygotowanie historii zmian punktów Elo oraz pozycji drużyn
+  w rankingu.
+
+#### Forma drużyn
+
+- obliczanie formy drużyny na podstawie ostatnich N meczów,
+- obliczanie liczby zwycięstw i porażek,
+- obliczanie procentu wygranych meczów (win rate),
+- przygotowanie listy ostatnich wyników w postaci W (wygrana)
+  i L (przegrana),
+- obliczanie aktualnej serii zwycięstw lub porażek,
+- dodanie możliwości określenia liczby analizowanych meczów.
+
+#### Head-to-head i porównywarka drużyn
+
+- rozbudowę wcześniej przygotowanej porównywarki drużyn,
+- uwzględnienie punktów Elo oraz aktualnej formy obu drużyn,
+- przygotowanie historii bezpośrednich spotkań dwóch drużyn,
+- obliczanie liczby zwycięstw, porażek i remisów
+  w bezpośrednich spotkaniach,
+- obliczanie procentu zwycięstw w bezpośrednich spotkaniach.
+
+#### Ewaluacja rankingu
+
+- przygotowanie mechanizmu sprawdzającego skuteczność algorytmu Elo
+  w przewidywaniu wyników meczów,
+- podział danych historycznych na zbiór treningowy (80%)
+  i zbiór testowy (20%),
+- obliczanie prawdopodobieństwa zwycięstwa przed rozegraniem meczu,
+- porównywanie przewidywanych wyników z rzeczywistymi wynikami meczów,
+- obliczanie trafności przewidywań (Accuracy),
+- obliczanie błędu przewidywanych prawdopodobieństw (Brier Score),
+- aktualizowanie punktów Elo po każdym przeanalizowanym meczu.
+
+#### Rozbudowa REST API
+
+- rozszerzenie endpointu rankingu o punkty Elo,
+- rozszerzenie endpointu porównywarki drużyn,
+- dodanie endpointu historii rankingu:
+  `/api/v1/rankings/history`,
+- dodanie endpointu formy drużyny:
+  `/api/v1/teams/{id}/form`,
+- dodanie endpointu ewaluacji rankingu:
+  `/api/v1/rankings/evaluation`,
+- aktualizację dokumentacji API w Swagger UI.
+
+#### Testy
+
+- przygotowanie testów jednostkowych algorytmu Elo,
+- sprawdzenie poprawności obliczania prawdopodobieństwa zwycięstwa,
+- sprawdzenie aktualizacji punktów Elo po zakończeniu meczu,
+- sprawdzenie doboru współczynnika K do rangi turnieju,
+- przetestowanie obliczania formy drużyny,
+- przetestowanie historii zmian rankingu,
+- przetestowanie ewaluacji rankingu, również w przypadku braku meczów,
+- dostosowanie wcześniejszych testów do rozbudowanego modułu
+  analitycznego.
+
+Dodano 8 nowych testów jednostkowych.
+Uruchomiono wszystkie testy backendu, które zakończyły się poprawnie.
+
+#### Weryfikacja działania
+
+- sprawdzono działanie nowych endpointów REST API,
+- sprawdzono obliczanie rankingu oraz historii punktów Elo,
+- sprawdzono działanie formy i porównywarki drużyn,
+- przeprowadzono ewaluację rankingu na danych zapisanych w bazie
+  dla Counter-Strike 2 oraz League of Legends.
+
+Wyniki wstępnej ewaluacji:
+
+| Gra | Liczba meczów | Zbiór treningowy | Zbiór testowy | Accuracy | Brier Score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CS2 | 619 | 495 | 124 | 53,23% | 0,2521 |
+| LoL | 60 | 48 | 12 | 41,67% | 0,2604 |
+
+Wyniki ewaluacji mają charakter wstępny ze względu na ograniczoną
+liczbę dostępnych danych historycznych, szczególnie dla League of Legends.
+
+Moduł analityczny wykorzystuje wspólną logikę dla obu gier:
+Counter-Strike 2 oraz League of Legends.
+
+
+Wizualizacja rankingu, historii zmian pozycji oraz porównywarki
+drużyn zostanie przygotowana podczas implementacji frontendu.
+
+## Dalsze prace
+
+
 
