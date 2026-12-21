@@ -16,13 +16,16 @@ import org.springframework.web.bind.annotation.RestController
 import org.springdoc.core.annotations.ParameterObject
 import io.swagger.v3.oas.annotations.tags.Tag
 import io.swagger.v3.oas.annotations.Operation
+import com.esportportal.service.MatchService
+import com.esportportal.dto.MatchResponseDto
 
 @Tag(name = "Drużyny", description = "Operacje dotyczące drużyn e-sportowych")
 @RestController
 @RequestMapping("/api/v1/teams")
 class TeamController(
     private val teamService: TeamService,
-    private val teamFormService: TeamFormService
+    private val teamFormService: TeamFormService,
+    private val matchService: MatchService
 ) {
     @Operation(summary = "Pobieranie listy drużyn", description = "Zwraca listę drużyn z możliwością filtrowania, sortowania i paginacji")
     @GetMapping
@@ -49,5 +52,14 @@ class TeamController(
         @RequestParam game: String,
         @RequestParam(defaultValue = "5") limit: Int): TeamFormResponseDto {
         return teamFormService.getTeamForm(game,id,limit)
+    }
+
+    @Operation(summary = "Pobieranie historii meczów", description = "Zwraca maksymalnie 10 ostatnich zakończonych meczów drużyny w wybranej grze, z ustaloną datą")
+    @GetMapping("/{id}/matches")
+    fun getTeamMatchHistory(
+        @PathVariable id: Long,
+        @RequestParam game: String): List<MatchResponseDto> {teamService.getTeamById(id)
+
+        return matchService.getTeamMatchHistory(id, game)
     }
 }
