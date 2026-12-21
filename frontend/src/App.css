@@ -37,6 +37,12 @@
     padding: 20px;
 }
 
+@media (max-width: 800px) {
+    .matches-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 .matches-section {
     background-color: #16191F;
     padding: 20px;
@@ -150,9 +156,199 @@
     margin-bottom: 20px;
 }
 
+.teams-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
 
-@media (max-width: 800px) {
-    .matches-grid {
-        grid-template-columns: repeat(2, 1fr);
+.team-card {
+    background-color: #20232B;
+    border: 1px solid #30343B;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.team-card h3 {
+    color: #D4AF37;
+}
+
+.team-card p {
+    margin: 6px 0;
+}
+
+.team-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.teams-page select,
+.teams-page input {
+    background-color: #16191F;
+    color: #F3F4F6;
+    border: 1px solid #30343B;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 0 12px 20px 0;
+}
+
+.team-form-card {
+    background-color: #20232B;
+    border: 1px solid #30343B;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.team-form-card h3 {
+    color: #D4AF37;
+    margin-top: 0;
+}
+
+.recent-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.result-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+}
+
+.result-win {
+    background-color: #226444;
+}
+
+.result-loss {
+    background-color: #8F3030;
+}
+
+.players-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.player-card {
+    background-color: #20232B;
+    border: 1px solid #30343B;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.player-card h3 {
+    color: #D4AF37;
+    margin-top: 0;
+}
+
+.player-card p {
+    margin: 6px 0;
+}
+
+.players-page input {
+    background-color: #16191F;
+    color: #F3F4F6;
+    border: 1px solid #30343B;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 0 12px 20px 0;
+}
+
+.rankings-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #20232b;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #343841;
+}
+
+.ranking-table th {
+    background-color: #16191f;
+    color: #d4af37;
+}
+
+.ranking-table tbody tr:hover {
+    background-color: #2b303a;
+}
+
+.ranking-table a {
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.ranking-table a:hover {
+    text-decoration: underline;
+}
+
+.ranking-history {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #20232b;
+    border-radius: 12px;
+}
+
+.ranking-history-chart {
+    margin-top: 20px;
+    min-width: 0;
+}
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.compare-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.compare-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.comparison-results h2 {
+    margin-top: 30px;
+}
+
+.compare-chart {
+    background-color: #20232b;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .compare-grid {
+        grid-template-columns: 1fr;
     }
 }
+
